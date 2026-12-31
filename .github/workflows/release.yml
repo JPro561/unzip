@@ -38,7 +38,7 @@ jobs:
       - name: Compiling
         uses: Nuitka/Nuitka-Action@main
         with:
-          script-name: main.py
+          script-name: unzip.py
           mode: onefile
           output-filename: ${{ matrix.artifact }}
 

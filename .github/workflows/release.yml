@@ -43,6 +43,9 @@ jobs:
           output-filename: ${{ matrix.artifact }}
 
       - name: Uploading artifacts
-        uses: softprops/action-gh-release@v2
+        uses: actions/upload-artifact@v4
         with:
-          files: build/${{ matrix.artifact }}
+          name: ${{ matrix.artifact }}
+          path: dist/${{ matrix.artifact }}
+          retention-days: 7
+          if-no-files-found: error

@@ -30,6 +30,10 @@ jobs:
         with:
           python-version: '3.13'
 
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y patchelf
+
       - name: Installing dependencies
         run: |
           python -m pip install --upgrade pip
@@ -40,7 +44,8 @@ jobs:
         with:
           script-name: unzip.py
           mode: onefile
-          output-filename: ${{ matrix.artifact }}
+          output-dir: dist
+          output-file: ${{ matrix.artifact }}
 
       - name: Uploading artifacts
         uses: actions/upload-artifact@v4

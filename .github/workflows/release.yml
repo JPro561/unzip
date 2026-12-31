@@ -11,15 +11,15 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-            artifact: dog-linux-amd64
+            artifact: unzip-linux-amd64
           - os: ubuntu-24.04-arm
-            artifact: dog-linux-arm64
+            artifact: unzip-linux-arm64
           - os: windows-latest
-            artifact: dog-windows-amd64.exe
+            artifact: unzip-windows-amd64.exe
           - os: macos-15-intel
-            artifact: dog-macos-amd64
+            artifact: unzip-macos-amd64
           - os: macos-latest
-            artifact: dog-macos-arm64
+            artifact: unzip-macos-arm64
 
     runs-on: ${{ matrix.os }}
 
@@ -30,19 +30,19 @@ jobs:
         with:
           python-version: '3.13'
 
-      - name: Instalar dependências
+      - name: Installing dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Compilar com Nuitka
+      - name: Compiling
         uses: Nuitka/Nuitka-Action@main
         with:
           script-name: main.py
           mode: onefile
           output-filename: ${{ matrix.artifact }}
 
-      - name: Publicar na Release
+      - name: Uploading artifacts
         uses: softprops/action-gh-release@v2
         with:
           files: build/${{ matrix.artifact }}
